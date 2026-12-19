@@ -31,6 +31,8 @@ module RuboCop
           check_populated_collection(node)
         end
 
+        def on_csend(_node); end
+
         private
 
         def check_populated_collection(node)

@@ -33,6 +33,7 @@ module RuboCop
             add_offense(matcher.loc.selector)
           end
         end
+        alias on_csend on_send
       end
     end
   end

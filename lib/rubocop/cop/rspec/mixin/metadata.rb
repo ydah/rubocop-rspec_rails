@@ -38,6 +38,8 @@ module RuboCop
             on_metadata_arguments(metadata_arguments)
           end
         end
+
+        def on_itblock(node); end
         alias on_numblock on_block
 
         def on_metadata(_symbols, _hash)

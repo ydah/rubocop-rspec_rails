@@ -13,8 +13,12 @@ module RuboCop
         # @!method variable_definition?(node)
         def_node_matcher :variable_definition?, <<~PATTERN
           (send nil? {#Subjects.all #Helpers.all}
-            $({sym str dsym dstr} ...) ...)
+            $#variable_name_node? ...)
         PATTERN
+
+        def variable_name_node?(node)
+          %i[sym str dsym dstr].include?(node.type)
+        end
       end
     end
   end

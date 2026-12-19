@@ -123,7 +123,7 @@ RSpec.describe RuboCop::Cop::RSpec::Capybara::FeatureMethods do
     RUBY
   end
 
-  it 'allows includes before the spec' do
+  it 'registers includes before the spec' do
     expect_offense(<<~RUBY)
       require 'rails_helper'
 

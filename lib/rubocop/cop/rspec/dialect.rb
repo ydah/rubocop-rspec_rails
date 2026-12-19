@@ -65,6 +65,8 @@ module RuboCop
             corrector.replace(current, preferred)
           end
         end
+
+        def on_csend(_node); end
       end
     end
   end

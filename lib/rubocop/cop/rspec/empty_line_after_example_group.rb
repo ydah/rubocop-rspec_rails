@@ -36,6 +36,7 @@ module RuboCop
             format(MSG, example_group: method)
           end
         end
+        alias on_itblock on_block
       end
     end
   end

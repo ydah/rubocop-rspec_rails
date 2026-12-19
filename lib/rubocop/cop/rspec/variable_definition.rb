@@ -45,6 +45,7 @@ module RuboCop
             end
           end
         end
+        alias on_csend on_send
 
         private
 
@@ -69,7 +70,7 @@ module RuboCop
         end
 
         def symbol?(node)
-          node.sym_type? || node.dsym_type?
+          %i[sym dsym].include?(node.type)
         end
       end
     end

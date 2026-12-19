@@ -34,6 +34,7 @@ module RuboCop
             format(MSG, let: method)
           end
         end
+        alias on_itblock on_block
       end
     end
   end

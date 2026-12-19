@@ -61,6 +61,7 @@ module RuboCop
             ) { opposite_style_detected }
           end
         end
+        alias on_csend on_send
 
         private
 

@@ -71,32 +71,31 @@ RSpec.describe RuboCop::RSpec::Hook, :config do
 
   describe '#metadata' do
     def metadata(source)
-      hook(source).metadata.to_s
+      hook(source).metadata
     end
 
     it 'extracts symbol metadata' do
       expect(metadata('before(:example, :special) { foo }'))
-        .to eq('{s(:sym, :special)=>true}')
+        .to eq(s(:sym, :special) => true)
     end
 
     it 'extracts hash metadata' do
       expect(metadata('before(:example, special: true) { foo }'))
-        .to eq('{s(:sym, :special)=>true}')
+        .to eq(s(:sym, :special) => true)
     end
 
     it 'combines symbol and hash metadata' do
       expect(metadata('before(:example, :symbol, special: true) { foo }'))
-        .to eq('{s(:sym, :symbol)=>true, s(:sym, :special)=>true}')
+        .to eq(s(:sym, :symbol) => true, s(:sym, :special) => true)
     end
 
     it 'extracts hash metadata with no scope given' do
       expect(metadata('before(special: true) { foo }'))
-        .to eq('{s(:sym, :special)=>true}')
+        .to eq(s(:sym, :special) => true)
     end
 
     it 'withstands no arguments' do
-      expect(metadata('before { foo }'))
-        .to be_empty
+      expect(metadata('before { foo }')).to be_nil
     end
   end
 end

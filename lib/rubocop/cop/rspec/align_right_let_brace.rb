@@ -22,7 +22,7 @@ module RuboCop
         MSG = 'Align right let brace'
 
         def self.autocorrect_incompatible_with
-          [Layout::ExtraSpacing]
+          super + RuboCop::RSpec::AlignLetBrace.extra_spacing_conflicts
         end
 
         def on_new_investigation

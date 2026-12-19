@@ -39,6 +39,8 @@ module RuboCop
             end
           end
         end
+
+        def on_csend(_node); end
       end
     end
   end

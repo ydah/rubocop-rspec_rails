@@ -47,6 +47,7 @@ module RuboCop
             add_whitespace_offense(description_node, text)
           end
         end
+        alias on_csend on_send
 
         private
 

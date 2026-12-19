@@ -49,6 +49,8 @@ module RuboCop
           end
         end
 
+        def on_itblock(node); end
+
         def on_numblock(node)
           each_numblock?(node) do |body|
             if single_expectation?(body, :_1) || only_expectations?(body, :_1)

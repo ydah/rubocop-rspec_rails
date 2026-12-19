@@ -147,7 +147,7 @@ RSpec.describe RuboCop::Cop::RSpec::MultipleMemoizedHelpers do
     end
   end
 
-  it 'support --auto-gen-config' do
+  it 'support --auto-gen-config', :exclude_limit do
     inspect_source(<<~RUBY, 'spec/foo_spec.rb')
       describe Foo do
         let(:foo) { Foo.new }
@@ -157,6 +157,6 @@ RSpec.describe RuboCop::Cop::RSpec::MultipleMemoizedHelpers do
       end
     RUBY
 
-    expect(cop.config_to_allow_offenses[:exclude_limit]).to eq('Max' => 4)
+    expect(exclude_limit_config(cop)).to eq('Max' => 4)
   end
 end

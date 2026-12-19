@@ -43,6 +43,7 @@ RSpec.configure do |config|
   config.include(ExpectOffense)
 
   config.include_context 'with default RSpec/Language config', :config
+  config.include_context 'with exclude limit compatibility', :exclude_limit
   config.include_context 'smoke test', type: :cop_spec
 end
 

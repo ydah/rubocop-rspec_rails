@@ -238,7 +238,7 @@ RSpec.describe RuboCop::Cop::RSpec::MultipleExpectations do
     end
   end
 
-  it 'generates a todo based on the worst offense' do
+  it 'generates a todo based on the worst offense', :exclude_limit do
     inspect_source(<<~RUBY, 'spec/foo_spec.rb')
       describe Foo do
         it 'uses expect twice' do
@@ -254,6 +254,6 @@ RSpec.describe RuboCop::Cop::RSpec::MultipleExpectations do
       end
     RUBY
 
-    expect(cop.config_to_allow_offenses[:exclude_limit]).to eq('Max' => 3)
+    expect(exclude_limit_config(cop)).to eq('Max' => 3)
   end
 end

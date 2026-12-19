@@ -39,6 +39,8 @@ module RuboCop
             corrector.replace(selector, 'it')
           end
         end
+
+        def on_csend(_node); end
       end
     end
   end

@@ -51,6 +51,8 @@ module RuboCop
           end
         end
 
+        def on_csend(_node); end
+
         private
 
         def check_be_style(node)

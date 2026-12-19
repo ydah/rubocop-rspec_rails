@@ -138,6 +138,7 @@ module RuboCop
         def on_send(node)
           expectation(node, &method(:on_expectation))
         end
+        alias on_csend on_send
 
         private
 

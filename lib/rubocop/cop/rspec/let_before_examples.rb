@@ -60,6 +60,7 @@ module RuboCop
 
           check_let_declarations(node.body) if multiline_block?(node.body)
         end
+        alias on_itblock on_block
 
         private
 

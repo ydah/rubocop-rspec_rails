@@ -7,8 +7,8 @@ module RuboCop
       module FinalEndLocation
         def final_end_location(start_node)
           heredoc_endings =
-            start_node.each_node(:str, :dstr, :xstr)
-              .select(&:heredoc?)
+            start_node.each_node
+              .select { |node| node.respond_to?(:heredoc?) && node.heredoc? }
               .map { |node| node.loc.heredoc_end }
 
           [start_node.loc.end, *heredoc_endings].max_by(&:line)

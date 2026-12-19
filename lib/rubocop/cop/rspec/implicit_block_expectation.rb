@@ -43,6 +43,7 @@ module RuboCop
             add_offense(implicit_expect) if lambda_subject?(subject&.body)
           end
         end
+        alias on_csend on_send
 
         private
 

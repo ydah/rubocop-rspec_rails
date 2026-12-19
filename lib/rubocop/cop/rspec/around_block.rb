@@ -56,6 +56,8 @@ module RuboCop
           end
         end
 
+        def on_itblock(node); end
+
         def on_numblock(node)
           hook_numblock(node) do
             check_for_numblock(node)

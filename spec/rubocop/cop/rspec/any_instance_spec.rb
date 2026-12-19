@@ -27,4 +27,11 @@ RSpec.describe RuboCop::Cop::RSpec::AnyInstance do
       end
     RUBY
   end
+
+  it 'registers an offense for a safe navigation call to any_instance' do
+    expect_offense(<<~RUBY)
+      klass&.any_instance
+      ^^^^^^^^^^^^^^^^^^^ Avoid stubbing using `any_instance`.
+    RUBY
+  end
 end

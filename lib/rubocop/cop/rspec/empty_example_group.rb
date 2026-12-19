@@ -136,7 +136,7 @@ module RuboCop
         PATTERN
 
         def on_block(node) # rubocop:disable InternalAffairs/NumblockHandler
-          return if node.each_ancestor(:def, :defs).any?
+          return if enclosed_by_method?(node)
           return if node.each_ancestor(:block).any? { |block| example?(block) }
 
           example_group_body(node) do |body|
@@ -147,14 +147,21 @@ module RuboCop
             end
           end
         end
+        alias on_itblock on_block
 
         private
+
+        def enclosed_by_method?(node)
+          node.each_ancestor.any? do |parent|
+            %i[def defs].include?(parent.type)
+          end
+        end
 
         def offensive?(body)
           return true unless body
           return false if conditionals_with_examples?(body)
 
-          if body.if_type? || body.case_type?
+          if %i[if case].include?(body.type)
             !examples_in_branches?(body)
           else
             !examples?(body)
@@ -162,7 +169,7 @@ module RuboCop
         end
 
         def conditionals_with_examples?(body)
-          return false unless body.begin_type? || body.case_type?
+          return false unless %i[begin case].include?(body.type)
 
           body.each_descendant(:if, :case).any? do |condition_node|
             examples_in_branches?(condition_node)
@@ -170,7 +177,7 @@ module RuboCop
         end
 
         def examples_in_branches?(condition_node)
-          return false if !condition_node.if_type? && !condition_node.case_type?
+          return false unless %i[if case].include?(condition_node.type)
 
           condition_node.branches.any? { |branch| examples?(branch) }
         end

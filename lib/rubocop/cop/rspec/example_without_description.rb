@@ -77,6 +77,7 @@ module RuboCop
             add_offense(message_node, message: MSG_DEFAULT_ARGUMENT)
           end
         end
+        alias on_itblock on_block
 
         private
 

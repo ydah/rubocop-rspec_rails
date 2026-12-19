@@ -43,6 +43,7 @@ module RuboCop
 
           check_previous_nodes(node)
         end
+        alias on_itblock on_block
 
         private
 

@@ -62,7 +62,7 @@ module RuboCop
 
         # @!method context_wording(node)
         def_node_matcher :context_wording, <<~PATTERN
-          (block (send #rspec? { :context :shared_context } $({str dstr xstr} ...) ...) ...)
+          (block (send #rspec? { :context :shared_context } $#description_string? ...) ...)
         PATTERN
 
         def on_block(node) # rubocop:disable InternalAffairs/NumblockHandler
@@ -73,8 +73,13 @@ module RuboCop
             end
           end
         end
+        alias on_itblock on_block
 
         private
+
+        def description_string?(node)
+          %i[str dstr xstr].include?(node.type)
+        end
 
         def allowed_patterns
           super + prefix_regexes

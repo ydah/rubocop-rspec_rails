@@ -66,6 +66,7 @@ module RuboCop
             format(MSG, hook: method)
           end
         end
+        alias on_itblock on_block
 
         alias on_numblock on_block
 

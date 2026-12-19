@@ -43,6 +43,7 @@ module RuboCop
             )
           end
         end
+        alias on_itblock on_block
 
         private
 

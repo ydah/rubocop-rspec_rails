@@ -53,6 +53,7 @@ module RuboCop
             add_offense(its)
           end
         end
+        alias on_itblock on_block
 
         private
 

@@ -65,6 +65,8 @@ jobs:
           - internal_investigation
           - spec
     name: "Edge RuboCop: ${{ matrix.task }}"
+    env:
+      EDGE_RUBOCOP: 'true'
     steps:
       - uses: actions/checkout@v4
       - name: Use latest RuboCop from `master`

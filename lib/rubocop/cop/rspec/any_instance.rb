@@ -34,6 +34,7 @@ module RuboCop
         def on_send(node)
           add_offense(node, message: format(MSG, method: node.method_name))
         end
+        alias on_csend on_send
       end
     end
   end

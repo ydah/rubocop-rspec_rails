@@ -32,6 +32,7 @@ module RuboCop
 
           add_offense(node)
         end
+        alias on_itblock on_block
 
         alias on_numblock on_block
 

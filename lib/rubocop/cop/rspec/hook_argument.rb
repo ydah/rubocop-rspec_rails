@@ -87,6 +87,7 @@ module RuboCop
             end
           end
         end
+        alias on_itblock on_block
 
         alias on_numblock on_block
 

@@ -112,6 +112,8 @@ module RuboCop
           end
         end
 
+        def on_itblock(node); end
+
         private
 
         def autocorrect(corrector, match)

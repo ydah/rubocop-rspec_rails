@@ -79,11 +79,11 @@ module RuboCop
         PATTERN
 
         def on_send(node)
-          return if node.chained? || node.each_ancestor(:def, :defs).any?
+          return if node.chained? || enclosed_by_method?(node)
 
           focus_metadata(node) do |focus|
             add_offense(focus) do |corrector|
-              if focus.pair_type? || focus.str_type? || focus.sym_type?
+              if %i[pair str sym].include?(focus.type)
                 corrector.remove(with_surrounding(focus))
               elsif focus.send_type?
                 correct_send(corrector, focus)
@@ -92,7 +92,15 @@ module RuboCop
           end
         end
 
+        def on_csend(_node); end
+
         private
+
+        def enclosed_by_method?(node)
+          node.each_ancestor.any? do |parent|
+            %i[def defs].include?(parent.type)
+          end
+        end
 
         def focus_metadata(node, &block)
           yield(node) if focused_block?(node)

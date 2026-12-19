@@ -313,7 +313,7 @@ RSpec.describe RuboCop::Cop::RSpec::EmptyLineAfterHook do
     include_examples 'always require empty line after hook groups'
     include_examples 'never allows consecutive multiline blocks'
 
-    it 'allows multiple one-liner blocks' do
+    it 'registers multiple one-liner blocks' do
       expect_offense(<<~RUBY)
         RSpec.describe User do
           before { do_something }
@@ -333,7 +333,7 @@ RSpec.describe RuboCop::Cop::RSpec::EmptyLineAfterHook do
       RUBY
     end
 
-    it 'allows multiple one-liner blocks with comments' do
+    it 'registers multiple one-liner blocks with comments' do
       expect_offense(<<~RUBY)
         RSpec.describe User do
           before { do_something }

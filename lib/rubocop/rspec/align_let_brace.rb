@@ -7,6 +7,15 @@ module RuboCop
       include RuboCop::RSpec::Language
       include RuboCop::Cop::Util
 
+      # Legacy RuboCop only checks the current cop for conflicts.
+      def self.extra_spacing_conflicts
+        if Cop::Team.private_method_defined?(:autocorrect_incompatible?)
+          []
+        else
+          [RuboCop::Cop::Layout::ExtraSpacing]
+        end
+      end
+
       def initialize(root, token)
         @root  = root
         @token = token

@@ -50,7 +50,7 @@ RSpec.describe RuboCop::Cop::RSpec::NestedGroups do
     RUBY
   end
 
-  it 'support --auto-gen-config' do
+  it 'support --auto-gen-config', :exclude_limit do
     inspect_source(<<~RUBY, 'spec/foo_spec.rb')
       describe MyClass do
         context 'when foo' do
@@ -62,7 +62,7 @@ RSpec.describe RuboCop::Cop::RSpec::NestedGroups do
       end
     RUBY
 
-    expect(cop.config_to_allow_offenses[:exclude_limit]).to eq('Max' => 4)
+    expect(exclude_limit_config(cop)).to eq('Max' => 4)
   end
 
   it 'flags example groups wrapped in classes' do

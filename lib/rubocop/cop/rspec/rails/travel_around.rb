@@ -63,6 +63,7 @@ module RuboCop
               autocorrect(corrector, node, run_node, around_node)
             end
           end
+          alias on_itblock on_block
           alias on_numblock on_block
 
           private

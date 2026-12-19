@@ -29,6 +29,7 @@ module RuboCop
 
           add_offense(node, message: format(MSG, method: node.method_name))
         end
+        alias on_itblock on_block
       end
     end
   end

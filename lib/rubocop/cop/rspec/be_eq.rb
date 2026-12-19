@@ -31,7 +31,7 @@ module RuboCop
 
         # @!method eq_type_with_identity?(node)
         def_node_matcher :eq_type_with_identity?, <<~PATTERN
-          (send nil? :eq {true false nil})
+          (send nil? :eq {boolean nil})
         PATTERN
 
         def on_send(node)
@@ -41,6 +41,7 @@ module RuboCop
             corrector.replace(node.loc.selector, 'be')
           end
         end
+        alias on_csend on_send
       end
     end
   end

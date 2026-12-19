@@ -43,6 +43,7 @@ module RuboCop
 
           check_hooks(node.body) if multiline_block?(node.body)
         end
+        alias on_itblock on_block
 
         alias on_numblock on_block
 

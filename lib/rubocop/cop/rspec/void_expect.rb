@@ -32,12 +32,14 @@ module RuboCop
 
           check_expect(node)
         end
+        alias on_csend on_send
 
         def on_block(node) # rubocop:disable InternalAffairs/NumblockHandler
           return unless expect_block?(node)
 
           check_expect(node)
         end
+        alias on_itblock on_block
 
         private
 

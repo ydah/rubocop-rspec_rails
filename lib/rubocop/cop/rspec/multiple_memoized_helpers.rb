@@ -97,6 +97,7 @@ module RuboCop
           self.max = count
           add_offense(node, message: format(MSG, count: count, max: max))
         end
+        alias on_itblock on_block
 
         def on_new_investigation
           super

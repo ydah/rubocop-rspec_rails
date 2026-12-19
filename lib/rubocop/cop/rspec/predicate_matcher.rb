@@ -37,7 +37,7 @@ module RuboCop
 
         # @!method be_bool?(node)
         def_node_matcher :be_bool?, <<~PATTERN
-          (send nil? {:be :eq :eql :equal} {true false})
+          (send nil? {:be :eq :eql :equal} {boolean})
         PATTERN
 
         # @!method be_boolthy?(node)
@@ -328,9 +328,12 @@ module RuboCop
           end
         end
 
+        def on_csend(_node); end
+
         def on_block(node) # rubocop:disable InternalAffairs/NumblockHandler
           check_explicit(node) if style == :explicit
         end
+        alias on_itblock on_block
       end
     end
   end

@@ -39,6 +39,8 @@ module RuboCop
           end
         end
 
+        def on_csend(_node); end
+
         private
 
         def message(bad_method, good_method)

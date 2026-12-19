@@ -27,6 +27,7 @@ module RuboCop
             autocorrect(corrector, node)
           end
         end
+        alias on_itblock on_block
         alias on_numblock on_block
 
         def on_send(node)
@@ -36,6 +37,7 @@ module RuboCop
             autocorrect(corrector, node)
           end
         end
+        alias on_csend on_send
 
         private
 

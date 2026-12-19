@@ -111,6 +111,8 @@ module RuboCop
           end
         end
 
+        def on_csend(_node); end
+
         private
 
         def parent_node(node)

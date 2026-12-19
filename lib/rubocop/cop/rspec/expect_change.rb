@@ -68,6 +68,7 @@ module RuboCop
             end
           end
         end
+        alias on_csend on_send
 
         def on_block(node) # rubocop:disable InternalAffairs/NumblockHandler
           return unless style == :method_call
@@ -80,6 +81,7 @@ module RuboCop
             end
           end
         end
+        alias on_itblock on_block
       end
     end
   end

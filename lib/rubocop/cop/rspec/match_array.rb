@@ -40,6 +40,8 @@ module RuboCop
           check_populated_array(node)
         end
 
+        def on_csend(_node); end
+
         private
 
         def check_populated_array(node)

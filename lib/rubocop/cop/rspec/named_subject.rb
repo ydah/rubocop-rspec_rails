@@ -103,6 +103,7 @@ module RuboCop
             check_explicit_subject(subject_node)
           end
         end
+        alias on_itblock on_block
 
         private
 

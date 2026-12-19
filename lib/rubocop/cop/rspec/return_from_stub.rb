@@ -59,12 +59,15 @@ module RuboCop
           check_and_return_call(node)
         end
 
+        def on_csend(_node); end
+
         def on_block(node) # rubocop:disable InternalAffairs/NumblockHandler
           return unless style == :and_return
           return unless stub_with_block?(node)
 
           check_block_body(node)
         end
+        alias on_itblock on_block
 
         private
 

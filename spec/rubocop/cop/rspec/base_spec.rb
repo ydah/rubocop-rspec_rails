@@ -86,6 +86,7 @@ RSpec.describe RuboCop::Cop::RSpec::Base do
                        add_offense(node, message: 'I flag example groups')
                      end
                    end
+                   alias_method :on_itblock, :on_block
                  end)
     end
 

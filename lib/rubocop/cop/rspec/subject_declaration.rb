@@ -35,6 +35,8 @@ module RuboCop
           add_offense(node, message: message_for(offense))
         end
 
+        def on_csend(_node); end
+
         private
 
         def message_for(offense)
